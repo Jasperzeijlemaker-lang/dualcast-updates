@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
+  "versionCode": 13,
+  "versionName": "2.2",
   "size": 11703154,
-  "sha256": "cb6487bc899e03a8409df9878b2f61459bb73b18beff465c80a27df30cbfd51f",
-  "notes": "Pointer status line in the bubble menu; TV reports its version"
+  "sha256": "b4bf7bcf1d8e866c7d761fff4410b9ce045ad783b430398d0d9bbc44b4651ba9",
+  "notes": "Bluetooth mouse controls Screens 2 and 3 in real time; keyboard follows the mouse"
 }
