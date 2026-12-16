@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
+  "versionCode": 12,
+  "versionName": "2.1",
   "size": 11703154,
-  "sha256": "a3bd06400bb22ed8e194e2b1b6853a5a077b269c45d2dc3bfcce50f49a20ae71",
-  "notes": "Whole phone screen is an invisible touchpad when the mouse is on a monitor"
+  "sha256": "cb6487bc899e03a8409df9878b2f61459bb73b18beff465c80a27df30cbfd51f",
+  "notes": "Pointer status line in the bubble menu; TV reports its version"
 }
