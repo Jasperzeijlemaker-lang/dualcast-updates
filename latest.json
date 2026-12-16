@@ -1,7 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
+  "versionCode": 14,
+  "versionName": "2.3",
   "size": 11703154,
-  "sha256": "b4bf7bcf1d8e866c7d761fff4410b9ce045ad783b430398d0d9bbc44b4651ba9",
-  "notes": "Bluetooth mouse controls Screens 2 and 3 in real time; keyboard follows the mouse"
+  "sha256": "304be9b6778208c640d94fadd798301d8a77d436587ed19b73edc3e7de3a6d6e",
+  "notes": "Update loop fixed; TV Back never closes DualCast",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/81c83aaef39159b93cc6696ef126dc50eab2391b/DualCast.apk"
 }
