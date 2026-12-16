@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
+  "versionCode": 11,
+  "versionName": "2.0",
   "size": 11703154,
-  "sha256": "b5c82434592019fd880a928be6693e5f523ca96a8ab8bf4c5b4e381215ba8044",
-  "notes": "Internet updates from GitHub, so they work away from your PC"
+  "sha256": "a3bd06400bb22ed8e194e2b1b6853a5a077b269c45d2dc3bfcce50f49a20ae71",
+  "notes": "Whole phone screen is an invisible touchpad when the mouse is on a monitor"
 }
