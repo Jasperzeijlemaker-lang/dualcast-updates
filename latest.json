@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
+  "versionCode": 16,
+  "versionName": "2.5",
   "size": 11703154,
-  "sha256": "5849a90c9c4526b2c6cdacb47a2727173a9035f31de95fbec5f5ca6f570e8305",
-  "notes": "Mouse: no lag build-up, clicks and right-click fixed, live mouse readout",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/9ab09271c740852f18463884507b413d1b8939f3/DualCast.apk"
+  "sha256": "da65ef54503444fa13f9d8c4eca60dae9bd8f7bfc54e8fd0afb34185e083dfbe",
+  "notes": "Pointer no longer vanishes when moving between screens",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/ec9fbd68fa123f875ea538ddbae34d745ccdc545/DualCast.apk"
 }
