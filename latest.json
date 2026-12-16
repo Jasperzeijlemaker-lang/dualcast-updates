@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "2.5",
-  "size": 11703154,
-  "sha256": "da65ef54503444fa13f9d8c4eca60dae9bd8f7bfc54e8fd0afb34185e083dfbe",
-  "notes": "Pointer no longer vanishes when moving between screens",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/ec9fbd68fa123f875ea538ddbae34d745ccdc545/DualCast.apk"
+  "versionCode": 17,
+  "versionName": "2.6",
+  "size": 11719538,
+  "sha256": "8033775347732a9866f97459abadfc3980f2686286b75f1f38e53ddda5660abd",
+  "notes": "TV: Back opens a menu with Check for updates now",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/c4adc9238a0e631da01842ea5e92f9df5cd6b645/DualCast.apk"
 }
