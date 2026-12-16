@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
+  "versionCode": 18,
+  "versionName": "2.7",
   "size": 11719538,
-  "sha256": "8033775347732a9866f97459abadfc3980f2686286b75f1f38e53ddda5660abd",
-  "notes": "TV: Back opens a menu with Check for updates now",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/c4adc9238a0e631da01842ea5e92f9df5cd6b645/DualCast.apk"
+  "sha256": "6f6edc6d176c8d4d3a61e9b7c24cbbbf63cbc92418263e70a0135a5a624f2c5c",
+  "notes": "Mouse always shows on the monitors (mini-map backup), bigger pointer, TV Back menu",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/39c9abd7b5929f4f360b606cd6a071773f7aaa26/DualCast.apk"
 }
