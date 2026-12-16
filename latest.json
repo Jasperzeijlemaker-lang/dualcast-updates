@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
+  "versionCode": 15,
+  "versionName": "2.4",
   "size": 11703154,
-  "sha256": "304be9b6778208c640d94fadd798301d8a77d436587ed19b73edc3e7de3a6d6e",
-  "notes": "Update loop fixed; TV Back never closes DualCast",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/81c83aaef39159b93cc6696ef126dc50eab2391b/DualCast.apk"
+  "sha256": "5849a90c9c4526b2c6cdacb47a2727173a9035f31de95fbec5f5ca6f570e8305",
+  "notes": "Mouse: no lag build-up, clicks and right-click fixed, live mouse readout",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/9ab09271c740852f18463884507b413d1b8939f3/DualCast.apk"
 }
