@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "2.9",
+  "versionCode": 21,
+  "versionName": "3.0",
   "size": 11768738,
-  "sha256": "4b77a05a943d2904b1234d56c7a7ce577588ecd8e1ff9f9e2fe8bb9c1f5afd5e",
-  "notes": "Mouse slides between phone and monitors, pen brings the mouse to its screen, Windows-style snip (draw a box)",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/f893ccff2bf3a9f9d6e4ed8ced503d896716767b/DualCast.apk"
+  "sha256": "5ced6d1615f175288f274b4718ba4fbf455aed48632a5dde6698d354307589c5",
+  "notes": "Pointer drawn into the monitor picture (always visible), monitors no longer steal the mouse, Android 17 mouse fix",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/47d7a96e863afc2db6ceb4f6225151ee44d9ef62/DualCast.apk"
 }
