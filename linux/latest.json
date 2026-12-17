@@ -1,6 +1,6 @@
 {
   "version": "L1.0",
   "sha256": "7246e3a4bfe4471b0b9d79ca7b2663afea7099b1789baf14ae5ec4a6841c9d8e",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/main/linux/receiver.py",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/41c81a9c912d701eac7f09f047503810c8bf505c/linux/receiver.py",
   "notes": "First Linux receiver"
 }
