@@ -136,6 +136,11 @@ say "Checking the video chip"
 sudo -u $U vainfo 2>&1 | grep -iE "driver|HEVC|VAProfileH264Main" | head -8 || true
 gst-inspect-1.0 vah265dec >/dev/null 2>&1 && echo "  Intel video decoding: ready" || echo "  Intel video decoding: not found (software decoding will be used)"
 
+# Only finish if everything is really there; otherwise this runs again in 30 s.
+command -v sway >/dev/null || { echo "!! sway missing, will retry"; exit 1; }
+[ -s /opt/dualcast/receiver.py ] || { echo "!! receiver missing, will retry"; exit 1; }
+python3 -c "import gi; gi.require_version('Gtk','3.0'); gi.require_version('Gst','1.0'); from gi.repository import Gtk, Gst" || { echo "!! GTK/GStreamer missing, will retry"; exit 1; }
+
 touch /opt/dualcast/.ready
 systemctl disable dualcast-setup.service 2>/dev/null || true
 say "All done. Starting DualCast."
