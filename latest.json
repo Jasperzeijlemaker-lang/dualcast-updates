@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7",
-  "size": 11719538,
-  "sha256": "6f6edc6d176c8d4d3a61e9b7c24cbbbf63cbc92418263e70a0135a5a624f2c5c",
-  "notes": "Mouse always shows on the monitors (mini-map backup), bigger pointer, TV Back menu",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/39c9abd7b5929f4f360b606cd6a071773f7aaa26/DualCast.apk"
+  "versionCode": 19,
+  "versionName": "2.8",
+  "size": 11752354,
+  "sha256": "b3c3100d6f4b0cbbb65922bd1587291dc5eeb6a48297ee3e817f44c4ef24743b",
+  "notes": "New mouse engine (reads the Bluetooth mouse directly), bubble-only switching, Print screen, Identify + drag layout, touch/pen monitors, problem report",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/48e9d22791d966c316ecabf0fff3047c217c0019/DualCast.apk"
 }
