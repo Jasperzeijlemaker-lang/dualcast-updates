@@ -13,7 +13,7 @@ Each monitor (sway output) gets one full-screen window. A monitor that stretches
 over two panels is split into two panes, exactly like the Android receiver. Video is decoded
 by the Intel chip (VA-API) when available, otherwise in software.
 """
-VERSION = "L1.1"
+VERSION = "L1.2"
 
 import base64, fcntl, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
 
@@ -565,7 +565,13 @@ class Server:
     def _listen(self, port, fn):
         ss = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        ss.bind(("0.0.0.0", port))
+        while True:     # if an old copy still holds the port, wait for it instead of giving up
+            try:
+                ss.bind(("0.0.0.0", port))
+                break
+            except OSError as e:
+                log(f"port {port} busy ({e}); retrying")
+                time.sleep(3)
         ss.listen(8)
         log(f"listening on {port}")
         while True:
