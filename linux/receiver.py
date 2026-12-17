@@ -13,7 +13,7 @@ Each monitor (sway output) gets one full-screen window. A monitor that stretches
 over two panels is split into two panes, exactly like the Android receiver. Video is decoded
 by the Intel chip (VA-API) when available, otherwise in software.
 """
-VERSION = "L1.4"
+VERSION = "L1.5"
 
 import base64, fcntl, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
 
@@ -946,6 +946,9 @@ def gpu_works():
         return forced == "gl"
     if not Gst.ElementFactory.find("gtkglsink"):
         return False
+    import glob
+    if not glob.glob("/dev/dri/renderD*"):
+        return False    # no real graphics chip: "GPU" drawing would just be slow software drawing
     try:
         out = subprocess.run([sys.executable, "-c", GL_PROBE], capture_output=True, text=True, timeout=12).stdout
         return "GL-OK" in out
