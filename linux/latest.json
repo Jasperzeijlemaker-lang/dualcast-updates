@@ -1,6 +1,6 @@
 {
-  "version": "L1.5",
-  "sha256": "5c3c2d544eee35f7e3198e0d01b00ccea1d4e7a5c01317c3767aca0449638c2b",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/7304fc52d2b72e4cdb9593a7ad3578611578e17d/linux/receiver.py",
-  "notes": "GPU drawing only with a real graphics chip"
+  "version": "L1.6",
+  "sha256": "e47d3b49b1f45d8d611eea2e2a8f1472f3a50f76cfb7242d1066ca531be7bfdc",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/6e0aae305f6a35c92e9c793652a1efc5826d2788/linux/receiver.py",
+  "notes": "Draws the mouse arrow when 'TV draws the pointer' is on"
 }
