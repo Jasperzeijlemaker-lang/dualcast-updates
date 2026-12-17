@@ -1,6 +1,6 @@
 {
-  "version": "L1.4",
-  "sha256": "b6250524ba69d7c7cde767e1d9947928a66885a6c0fca3d7b3060f7353aaeb26",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/a9b58dbc69d88d0c366f96185eda7b986d325b61/linux/receiver.py",
-  "notes": "Safe GPU drawing check, recovers from video errors without dropping the stream"
+  "version": "L1.5",
+  "sha256": "5c3c2d544eee35f7e3198e0d01b00ccea1d4e7a5c01317c3767aca0449638c2b",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/7304fc52d2b72e4cdb9593a7ad3578611578e17d/linux/receiver.py",
+  "notes": "GPU drawing only with a real graphics chip"
 }
