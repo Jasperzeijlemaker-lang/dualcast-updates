@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "3.0",
+  "versionCode": 22,
+  "versionName": "3.1",
   "size": 11768738,
-  "sha256": "5ced6d1615f175288f274b4718ba4fbf455aed48632a5dde6698d354307589c5",
-  "notes": "Pointer drawn into the monitor picture (always visible), monitors no longer steal the mouse, Android 17 mouse fix",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/47d7a96e863afc2db6ceb4f6225151ee44d9ef62/DualCast.apk"
+  "sha256": "e8fe5999a00784cdd0f38ec7d2dba57240066c910ecdadd19ca3e3f47b45e5a2",
+  "notes": "Sound from every screen now plays on the phone (Bluetooth headphones or speaker) by default",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/39db11220650b0dfe8f0672a08fe812e46f437be/DualCast.apk"
 }
