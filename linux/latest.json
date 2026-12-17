@@ -1,6 +1,6 @@
 {
-  "version": "L1.0",
-  "sha256": "7246e3a4bfe4471b0b9d79ca7b2663afea7099b1789baf14ae5ec4a6841c9d8e",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/41c81a9c912d701eac7f09f047503810c8bf505c/linux/receiver.py",
-  "notes": "First Linux receiver"
+  "version": "L1.1",
+  "sha256": "1e6e12dad3bda34e195e29856373174aed9f728a224fa4c593cbc591f381f3b0",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/a20ef8573f15483682f50032956f193d72fe4792/linux/receiver.py",
+  "notes": "Only one receiver copy at a time"
 }
