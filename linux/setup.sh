@@ -47,7 +47,8 @@ chmod 755 /opt/dualcast/receiver.py
 cat > /opt/dualcast/run.sh <<'EOF'
 #!/bin/bash
 # Keeps the receiver running; it exits after installing an update and comes straight back.
-while true; do
+# Stop when our screen manager is gone (a newer one starts its own copy).
+while [ -z "${SWAYSOCK:-}" ] || [ -S "$SWAYSOCK" ]; do
   /usr/bin/python3 /opt/dualcast/receiver.py >> "$HOME/dualcast.log" 2>&1
   sleep 2
   tail -c 2000000 "$HOME/dualcast.log" > "$HOME/dualcast.log.tmp" && mv "$HOME/dualcast.log.tmp" "$HOME/dualcast.log"
@@ -63,6 +64,7 @@ start=$(date +%s)
 sway > "$HOME/sway.log" 2>&1
 if [ $(( $(date +%s) - start )) -lt 15 ] && [ -z "${WLR_RENDERER:-}" ]; then
   echo "sway stopped early; trying software drawing" >> "$HOME/sway.log"
+  pkill -u "$USER" -f /opt/dualcast/run.sh; pkill -u "$USER" -f /opt/dualcast/receiver.py
   export WLR_RENDERER=pixman DUALCAST_SINK=sw
   exec sway >> "$HOME/sway.log" 2>&1
 fi

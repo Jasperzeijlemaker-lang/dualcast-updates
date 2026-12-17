@@ -13,9 +13,9 @@ Each monitor (sway output) gets one full-screen window. A monitor that stretches
 over two panels is split into two panes, exactly like the Android receiver. Video is decoded
 by the Intel chip (VA-API) when available, otherwise in software.
 """
-VERSION = "L1.0"
+VERSION = "L1.1"
 
-import base64, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
+import base64, fcntl, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
 
 import gi
 gi.require_version("Gst", "1.0")
@@ -882,7 +882,23 @@ def check_update():
     os._exit(0)     # run.sh starts the new version
 
 
+_lock = None
+
+
+def single_instance():
+    """Only one receiver per screen manager (a second copy would open duplicate windows)."""
+    global _lock
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dualcast.lock")
+    _lock = open(path, "w")
+    try:
+        fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log("another DualCast receiver is already running; exiting")
+        sys.exit(0)
+
+
 def main():
+    single_instance()
     Gst.init(None)
     Gtk.init(None)
     log(f"DualCast Receiver {VERSION} starting ({'Intel video chip' if hw_decoding() else 'software'} decoding)")
