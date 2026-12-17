@@ -3,7 +3,7 @@
 DualCast Receiver for Linux (made for the MeLE PCG02 stick, works on any Intel mini PC).
 
 Speaks the same protocol as the Android TV receiver, so the phone app needs no changes:
-  TCP 47700  control (JSON lines): hello/displays, start/stop, identify, snip, capture, keyframe, touch
+  TCP 47700  control (JSON lines): hello/displays, start/stop, cursor, identify, snip, capture, keyframe, touch
   TCP 47701  video: one JSON header line, then packets [int32 len][int64 ptsUs][byte flags][payload]
   TCP 47702  audio: one JSON header line, then PCM 16-bit LE
   UDP 47703  TV-drawn pointer (unused here: the phone draws the pointer into the picture)
@@ -13,7 +13,7 @@ Each monitor (sway output) gets one full-screen window. A monitor that stretches
 over two panels is split into two panes, exactly like the Android receiver. Video is decoded
 by the Intel chip (VA-API) when available, otherwise in software.
 """
-VERSION = "L1.5"
+VERSION = "L1.6"
 
 import base64, fcntl, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
 
@@ -228,6 +228,14 @@ class Pane(Gtk.Overlay):
         self.num.set_no_show_all(True)
         self.add_overlay(self.num)
 
+        # Mouse arrow, used when the phone's "TV draws the pointer" switch is on.
+        self.cur = Gtk.DrawingArea()
+        self.cur.connect("draw", self._draw_cursor)
+        self.cur.set_no_show_all(True)
+        self.cur_pos = (0.5, 0.5)
+        self.add_overlay(self.cur)
+        self.set_overlay_pass_through(self.cur, True)
+
         # Touch and pen land on this invisible layer on top of everything.
         self.touch = Gtk.EventBox()
         self.touch.set_visible_window(False)
@@ -387,8 +395,31 @@ class Pane(Gtk.Overlay):
         self._teardown()
         self.codec = None
         self.last = None
+        self.cur.hide()
         self.idle.show()
         self._refresh_idle()
+        return False
+
+    # ---------------- mouse arrow
+    def move_cursor(self, x, y, visible):
+        self.cur_pos = (min(max(x, 0.0), 1.0), min(max(y, 0.0), 1.0))
+        if visible:
+            self.cur.show()
+            self.cur.queue_draw()
+        else:
+            self.cur.hide()
+
+    def _draw_cursor(self, w, cr):
+        W, H = w.get_allocated_width(), w.get_allocated_height()
+        x, y = self.cur_pos[0] * W, self.cur_pos[1] * H
+        k = max(H / 1080.0, 0.6) * 1.6      # arrow size follows the screen height
+        pts = [(0, 0), (0, 17), (4, 13), (7, 20), (10, 19), (7, 12), (12, 12)]
+        cr.move_to(x + pts[0][0] * k, y + pts[0][1] * k)
+        for px, py in pts[1:]:
+            cr.line_to(x + px * k, y + py * k)
+        cr.close_path()
+        cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+        cr.set_line_width(max(1.0, 1.2 * k)); cr.set_source_rgb(0, 0, 0); cr.stroke()
         return False
 
     # ---------------- identify
@@ -584,6 +615,8 @@ class Server:
         self.active = None          # socket of the phone that is casting
         self.out_q = queue.Queue()
         self.zc = None
+        self.cur_lock = threading.Lock()
+        self.cur_pending = {}
 
     @property
     def casting(self):
@@ -682,6 +715,8 @@ class Server:
                         self.active = None
                     mine = False
                     log("phone stopped casting")
+                elif t == "cursor":
+                    self._cursor(m)
                 elif t == "identify":
                     mp = m.get("map") or {}
                     GLib.idle_add(self.app.identify, mp)
@@ -696,6 +731,24 @@ class Server:
 
     def _pane(self, m):
         return self.app.pane(pane_key(m.get("s", 0), m.get("p", -1)))
+
+    def _cursor(self, m):
+        """The phone sends this on every mouse move; only the newest one per screen is drawn."""
+        k = pane_key(m.get("s", 0), m.get("p", -1))
+        with self.cur_lock:
+            first = not self.cur_pending
+            self.cur_pending[k] = (float(m.get("x", 0.5)), float(m.get("y", 0.5)), bool(m.get("v", True)))
+        if first:
+            GLib.idle_add(self._cursor_flush)
+
+    def _cursor_flush(self):
+        with self.cur_lock:
+            todo, self.cur_pending = self.cur_pending, {}
+        for k, (x, y, v) in todo.items():
+            p = self.app.pane(k)
+            if p:
+                p.move_cursor(x, y, v)
+        return False
 
     def _reply_jpeg(self, c, n, jpg, err=None):
         r = {"t": "captured", "n": n}
