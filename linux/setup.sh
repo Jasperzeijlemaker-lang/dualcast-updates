@@ -51,7 +51,9 @@ cat > /opt/dualcast/run.sh <<'EOF'
 while [ -z "${SWAYSOCK:-}" ] || [ -S "$SWAYSOCK" ]; do
   /usr/bin/python3 /opt/dualcast/receiver.py >> "$HOME/dualcast.log" 2>&1
   sleep 2
-  tail -c 2000000 "$HOME/dualcast.log" > "$HOME/dualcast.log.tmp" && mv "$HOME/dualcast.log.tmp" "$HOME/dualcast.log"
+  if [ "$(stat -c%s "$HOME/dualcast.log" 2>/dev/null || echo 0)" -gt 5000000 ]; then
+    tail -c 2000000 "$HOME/dualcast.log" > "$HOME/dualcast.log.tmp" && mv "$HOME/dualcast.log.tmp" "$HOME/dualcast.log"
+  fi
 done
 EOF
 chmod 755 /opt/dualcast/run.sh

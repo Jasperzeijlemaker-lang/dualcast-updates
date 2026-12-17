@@ -13,7 +13,7 @@ Each monitor (sway output) gets one full-screen window. A monitor that stretches
 over two panels is split into two panes, exactly like the Android receiver. Video is decoded
 by the Intel chip (VA-API) when available, otherwise in software.
 """
-VERSION = "L1.2"
+VERSION = "L1.4"
 
 import base64, fcntl, hashlib, json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request, queue
 
@@ -190,13 +190,15 @@ window, .pane { background-color: #000000; }
 class Pane(Gtk.Overlay):
     """One separate screen on a monitor (the whole monitor, or one half of a split monitor)."""
 
-    use_gl = os.environ.get("DUALCAST_SINK", "gl") == "gl"
+    use_gl = False    # decided at startup by gpu_works()
 
     def __init__(self, app, key, label):
         super().__init__()
         self.app, self.key, self.label = app, key, label
         self.get_style_context().add_class("pane")
         self.pipeline = self.src = self.video = None
+        self.codec = None
+        self.rebuilds = []
         self.last = None          # (Gst.Buffer, Gst.Caps) of the newest decoded frame
         self.config = None        # codec setup bytes, put in front of the next key frame
         self.gen = 0
@@ -252,12 +254,44 @@ class Pane(Gtk.Overlay):
 
     # ---------------- video
     def start_stream(self, codec):
-        """Main thread. Builds the decode pipeline; returns (generation, appsrc)."""
+        """Main thread. A new video connection: build the decode pipeline; returns (generation, appsrc)."""
         self.stop_stream()
+        self.codec = codec
+        self.config = None
+        self.rebuilds = []
+        self.gen += 1
+        if not self._build():
+            return None
+        return self.gen, self.src
+
+    def _teardown(self):
+        if self.pipeline:
+            self.pipeline.set_state(Gst.State.NULL)
+            self.pipeline.get_bus().remove_signal_watch()
+        if self.video:
+            self.base.remove(self.video)
+        self.pipeline = self.src = self.video = None
+
+    def _rebuild(self, gen):
+        """Video problem: rebuild the picture on the same connection and ask the phone for a fresh frame."""
+        if gen != self.gen or not self.codec:
+            return False
+        now = time.monotonic()
+        self.rebuilds = [t for t in self.rebuilds if now - t < 60] + [now]
+        self._teardown()
+        if len(self.rebuilds) > 6 or not self._build():
+            log(f"pane {self.key}: too many video problems; closing this stream")
+            self.stop_stream()
+            return False
+        self.app.server.send({"t": "keyframe", "s": self.key // 4, "p": self.key % 4 - 1})
+        return False
+
+    def _build(self):
+        codec = self.codec
         enc, dec_name = decoder_for(codec)
         if not dec_name:
             log("no decoder for", codec)
-            return None
+            return False
         p = Gst.Pipeline.new(f"pane{self.key}")
         src = Gst.ElementFactory.make("appsrc")
         src.set_property("is-live", True)
@@ -276,6 +310,7 @@ class Pane(Gtk.Overlay):
         elems = [src, parse, dec, raw, q]
         widget = None
         if Pane.use_gl and Gst.ElementFactory.find("gtkglsink"):
+            elems.append(Gst.ElementFactory.make("videoconvert"))   # does nothing when the format already fits
             gl = Gst.ElementFactory.make("gtkglsink")
             gl.set_property("force-aspect-ratio", False)
             sink = Gst.ElementFactory.make("glsinkbin")
@@ -301,13 +336,15 @@ class Pane(Gtk.Overlay):
         self.base.add(widget)
         widget.show()
         self.idle.hide()
-        self.gen += 1
         self.pipeline, self.src, self.video = p, src, widget
-        self.config = None
         self.frames = 0
-        p.set_state(Gst.State.PLAYING)
+        if widget.get_realized():
+            p.set_state(Gst.State.PLAYING)
+        else:
+            # GPU drawing needs its on-screen area ready before the video starts.
+            widget.connect("realize", lambda w: GLib.idle_add(lambda: (p.set_state(Gst.State.PLAYING), False)[1]))
         log(f"pane {self.key}: decoding {codec} with {dec_name} -> {'GL' if Pane.use_gl else 'software'} display")
-        return self.gen, src
+        return True
 
     def _on_frame(self, pad, info):
         buf = info.get_buffer()
@@ -321,18 +358,19 @@ class Pane(Gtk.Overlay):
 
     def _on_error(self, bus, msg):
         err, dbg = msg.parse_error()
-        log(f"pane {self.key}: video error: {err.message}")
-        if Pane.use_gl and ("GL" in err.message or "gl" in (dbg or "")):
-            log("GL display failed, switching to software display")
+        log(f"pane {self.key}: video error: {err.message} ({(dbg or '')[:160]})")
+        # GPU drawing that fails before the first frame (or says GL) -> draw in software from now on.
+        if Pane.use_gl and (self.frames == 0 or "GL" in err.message or "gl" in (dbg or "").lower()):
+            log("GPU display failed; switching to software display")
             Pane.use_gl = False
-        self.app.server.send({"t": "keyframe", "s": self.key // 4, "p": self.key % 4 - 1})
-        # Rebuild on the main thread; the phone reconnects/sends a key frame.
-        GLib.idle_add(self.stop_stream)
+        GLib.idle_add(self._rebuild, self.gen)
 
     def push(self, gen, data, flags):
         """Network thread."""
-        if gen != self.gen or self.src is None:
+        if gen != self.gen:
             return False
+        if self.src is None:          # rebuilding right now: skip this frame
+            return True
         if flags & FLAG_CONFIG:
             self.config = data
             return True
@@ -346,12 +384,8 @@ class Pane(Gtk.Overlay):
     def stop_stream(self, gen=None):
         if gen is not None and gen != self.gen:
             return False
-        if self.pipeline:
-            self.pipeline.set_state(Gst.State.NULL)
-            self.pipeline.get_bus().remove_signal_watch()
-        if self.video:
-            self.base.remove(self.video)
-        self.pipeline = self.src = self.video = None
+        self._teardown()
+        self.codec = None
         self.last = None
         self.idle.show()
         self._refresh_idle()
@@ -888,6 +922,37 @@ def check_update():
     os._exit(0)     # run.sh starts the new version
 
 
+GL_PROBE = r"""
+import gi, sys
+gi.require_version("Gtk", "3.0"); gi.require_version("Gst", "1.0")
+from gi.repository import Gtk, GLib, Gst
+Gst.init(None)
+p = Gst.parse_launch("videotestsrc num-buffers=10 ! video/x-raw,width=320,height=180 ! glsinkbin name=s sink=\"gtkglsink force-aspect-ratio=false\"")
+w = Gtk.Window(); w.add(p.get_by_name("s").get_property("sink").get_property("widget"))
+def done(ok):
+    print("GL-OK" if ok else "GL-FAIL", flush=True); p.set_state(Gst.State.NULL); Gtk.main_quit(); return False
+bus = p.get_bus(); bus.add_signal_watch()
+bus.connect("message::eos", lambda *a: done(True))
+bus.connect("message::error", lambda *a: done(False))
+GLib.timeout_add(8000, done, False)
+w.show_all(); p.set_state(Gst.State.PLAYING); Gtk.main()
+"""
+
+
+def gpu_works():
+    """Try GPU drawing in a throwaway process: if the GPU isn't usable it can crash, and that must not be us."""
+    forced = os.environ.get("DUALCAST_SINK")
+    if forced:
+        return forced == "gl"
+    if not Gst.ElementFactory.find("gtkglsink"):
+        return False
+    try:
+        out = subprocess.run([sys.executable, "-c", GL_PROBE], capture_output=True, text=True, timeout=12).stdout
+        return "GL-OK" in out
+    except Exception:
+        return False
+
+
 _lock = None
 
 
@@ -907,7 +972,9 @@ def main():
     single_instance()
     Gst.init(None)
     Gtk.init(None)
-    log(f"DualCast Receiver {VERSION} starting ({'Intel video chip' if hw_decoding() else 'software'} decoding)")
+    Pane.use_gl = gpu_works()
+    log(f"DualCast Receiver {VERSION} starting ({'Intel video chip' if hw_decoding() else 'software'} decoding, "
+        f"{'GPU' if Pane.use_gl else 'software'} drawing)")
     App()
     Gtk.main()
 
