@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "3.1",
+  "versionCode": 23,
+  "versionName": "3.2",
   "size": 11768738,
-  "sha256": "e8fe5999a00784cdd0f38ec7d2dba57240066c910ecdadd19ca3e3f47b45e5a2",
-  "notes": "Sound from every screen now plays on the phone (Bluetooth headphones or speaker) by default",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/39db11220650b0dfe8f0672a08fe812e46f437be/DualCast.apk"
+  "sha256": "1fef1ee689f88256eafc6dcdfd94146e57e8ca98e6f6f8583a9eb0c04722d3d1",
+  "notes": "Hybrid mode: the MeLE runs screens itself, the mouse and keyboard plug into the MeLE, unused phone screens rest to keep the phone cool",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/ab1948371275f7eb3fe477848970d6c6f0d72615/DualCast.apk"
 }
