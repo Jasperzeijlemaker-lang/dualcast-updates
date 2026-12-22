@@ -1,0 +1,8 @@
+{
+  "versionCode": 5,
+  "versionName": "1.4",
+  "size": 2772199,
+  "sha256": "cecc1d5789ccbb21d01574ac006a1752f9cad4a9df4cf913cade9475ac8ffa50",
+  "notes": "Splits the Packard Bell into two separate screens, top and bottom. Closes DisplayLink Presenter by itself so your screen isn't copied.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/ccf7f150e359e9cd3e4411f62993884b1325de9c/tablet/DualCast-Tablet.apk"
+}
