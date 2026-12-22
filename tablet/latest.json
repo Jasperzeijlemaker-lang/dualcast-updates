@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "size": 2779451,
-  "sha256": "cd30c779a713b109a88c7580031517c31c79be359969eddb32762e7fdf7beea7",
-  "notes": "New buttons in the top right corner of apps on your monitors: a house for your home screen and an X to close the app.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/8b740ac16bb684615882544ffc8a8dc701b87cda/tablet/DualCast-Tablet.apk"
+  "versionCode": 7,
+  "versionName": "1.6",
+  "size": 2866115,
+  "sha256": "1f13766c9e18445a154a21ec8dea0e5615dcc22f789f2b5dc75a5ce08279afb1",
+  "notes": "Your monitors now get a home screen that looks like your tablet's. The mouse no longer slips to the top screen when you reach for the house or X buttons.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/debb5655227e7095a2c5d90b6ee1f690abe15ed8/tablet/DualCast-Tablet.apk"
 }
