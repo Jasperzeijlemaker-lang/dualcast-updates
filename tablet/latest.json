@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "1.15",
-  "size": 2918683,
-  "sha256": "5eb94eddf0004bbe583c8ae404639e87e0a54bb7e9474438183cf66d0a8d2bc2",
-  "notes": "One click is enough on screens 2 and 3. Faster mouse. See where sound comes from and pause it.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/f60e8a8eac7a2fd8ef301a76b4698442b9aebdc1/tablet/DualCast-Tablet.apk"
+  "versionCode": 17,
+  "versionName": "1.16",
+  "size": 2919899,
+  "sha256": "b1cd29c707226be645ed1cfd67b59a610e710c9da5cdbbba7f6e16eb5b503378",
+  "notes": "Your video keeps full speed on the last monitor you used while you work on the tablet.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/7daa599e115fc9499106f4da562bdfc50998ee35/tablet/DualCast-Tablet.apk"
 }
