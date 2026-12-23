@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "1.10",
-  "size": 2809131,
-  "sha256": "37325a209b642a49e669bbe30fc7879bae765d5dcef24109796f7f1c11b8d6bd",
-  "notes": "Much quicker touch. Use screen 2 or 3 with your fingers from the bubble. Copies every home page and folder. Numbers stay put. Simpler app.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/4a62213f407885b1866fa0ffa1afc7803561d1e0/tablet/DualCast-Tablet.apk"
+  "versionCode": 12,
+  "versionName": "1.11",
+  "size": 2811391,
+  "sha256": "83764b2d08e3eef52b3f3323ce3ae22d08372567688cbe3793bf2b40a4c93598",
+  "notes": "Fixes the slow monitors from 1.10. Your real screens now follow the map: put 3 on top and it moves to the top.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/03006153036477e3d2af53780f739cd402a02160/tablet/DualCast-Tablet.apk"
 }
