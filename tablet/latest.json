@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "1.13",
-  "size": 2876791,
-  "sha256": "ab82d893e58f84c3326ae89f7029978969ac777fb369f8c67ebce9c72d7f6491",
-  "notes": "Sound stays on the tablet. The screen you use goes first and the others slow down. Pen and fingers leave the mouse alone.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/99322025623be9a8c693d18d05b857b1d05bd180/tablet/DualCast-Tablet.apk"
+  "versionCode": 15,
+  "versionName": "1.14",
+  "size": 2887807,
+  "sha256": "1b880369043759484c66ac3c9d187ab1586b241272d9e4d1e3b961a4f6100eb9",
+  "notes": "Smoother mouse on screens 2 and 3. Full power while your monitors run.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/48fe5729a33f1ca348a70d5b4963c5f6234f3cdb/tablet/DualCast-Tablet.apk"
 }
