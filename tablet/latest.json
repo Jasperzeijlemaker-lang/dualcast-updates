@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "1.11",
-  "size": 2811391,
-  "sha256": "83764b2d08e3eef52b3f3323ce3ae22d08372567688cbe3793bf2b40a4c93598",
-  "notes": "Fixes the slow monitors from 1.10. Your real screens now follow the map: put 3 on top and it moves to the top.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/03006153036477e3d2af53780f739cd402a02160/tablet/DualCast-Tablet.apk"
+  "versionCode": 13,
+  "versionName": "1.12",
+  "size": 2861719,
+  "sha256": "2643c1944c51d00dc556eda28f3ab9b481f76dcb9a08a1764cc6a3bfa47007ab",
+  "notes": "The buttons at the top (1, 2, 3, Home, Back) work again. The bubble now also takes you back to the tablet.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/94ac3d755d3d0fe1efb33f4c453277b453555ead/tablet/DualCast-Tablet.apk"
 }
