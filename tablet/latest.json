@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "size": 2870019,
-  "sha256": "955fc31b951fffd2aeaea482d0800b5edc9d8641e2dac38673594716d7b8ffd1",
-  "notes": "Screen numbers, colors and names now follow where you put your screens. Drop one screen on top of another to swap them.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/a561ef09113f4899a42cbcd07dea4ae3686f3d2d/tablet/DualCast-Tablet.apk"
+  "versionCode": 9,
+  "versionName": "1.8",
+  "size": 2886655,
+  "sha256": "2f166b479a0936a3f1039245dc5a386124c6c300b2b8ba2a77d13123be3a2613",
+  "notes": "Runs much lighter: far less work in the background, half the picture traffic when both panels of a dual monitor move, and calmer mouse handling.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/83efa90bcc2fff45ee32f0f2a3442b2a5b2a13af/tablet/DualCast-Tablet.apk"
 }
