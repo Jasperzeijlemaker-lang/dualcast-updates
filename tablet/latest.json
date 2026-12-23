@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "1.12",
-  "size": 2861719,
-  "sha256": "2643c1944c51d00dc556eda28f3ab9b481f76dcb9a08a1764cc6a3bfa47007ab",
-  "notes": "The buttons at the top (1, 2, 3, Home, Back) work again. The bubble now also takes you back to the tablet.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/94ac3d755d3d0fe1efb33f4c453277b453555ead/tablet/DualCast-Tablet.apk"
+  "versionCode": 14,
+  "versionName": "1.13",
+  "size": 2876791,
+  "sha256": "ab82d893e58f84c3326ae89f7029978969ac777fb369f8c67ebce9c72d7f6491",
+  "notes": "Sound stays on the tablet. The screen you use goes first and the others slow down. Pen and fingers leave the mouse alone.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/99322025623be9a8c693d18d05b857b1d05bd180/tablet/DualCast-Tablet.apk"
 }
