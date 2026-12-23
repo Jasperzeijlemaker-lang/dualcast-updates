@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "size": 2886655,
-  "sha256": "2f166b479a0936a3f1039245dc5a386124c6c300b2b8ba2a77d13123be3a2613",
-  "notes": "Runs much lighter: far less work in the background, half the picture traffic when both panels of a dual monitor move, and calmer mouse handling.",
-  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/83efa90bcc2fff45ee32f0f2a3442b2a5b2a13af/tablet/DualCast-Tablet.apk"
+  "versionCode": 10,
+  "versionName": "1.9",
+  "size": 2891471,
+  "sha256": "24bc8c276020ca5284155dde764f1738ea3e50e8a607a4067839b45cec4f675f",
+  "notes": "Copies the wallpaper your tablet came with too, and stops hidden redrawing on the home screens. Checked from start to finish.",
+  "url": "https://raw.githubusercontent.com/Jasperzeijlemaker-lang/dualcast-updates/56253fe7efb2516dd5221d4439b46d9ce06c2511/tablet/DualCast-Tablet.apk"
 }
